@@ -1,0 +1,49 @@
+name: AlignCV checks and release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aligncv-main
+  cancel-in-progress: true
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Test backend and confirm PDF reader is installed
+        working-directory: backend
+        run: |
+          npm ci
+          node --check server.js
+          node --input-type=module -e "import 'unpdf'"
+          npm test
+      - name: Build React
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+  publish:
+    name: Mark tested commit ready for EC2
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Advance the release branch without force pushing
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/aligncv-ready
