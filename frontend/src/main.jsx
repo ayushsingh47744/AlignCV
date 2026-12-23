@@ -17,7 +17,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import "./style.css";
-const sample = `Riya Sharma • Data Engineer
+const sample = `Rahul Yadav • Data Engineer
 Skills: Python, SQL, AWS Glue, Spark, S3, ETL, Athena
 Projects
 Built ETL pipelines for YouTube analytics with Python on AWS.
