@@ -9,6 +9,10 @@
 ![React](https://img.shields.io/badge/React-Vite-5946C8)
 ![Hosting](https://img.shields.io/badge/AWS-EC2-232F3E)
 
+**[Open AlignCV Live Demo](http://16.176.116.181/)**
+
+Choose **Try a sample**. This demo uses unencrypted HTTP, so please use sample data only.
+
 [Quick start](#quick-start) · [Scoring](#how-the-score-works) · [Architecture](#architecture) · [API](#api) · [Deployment](#deployment)
 
 </div>
